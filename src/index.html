@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f0e6" />
+    <meta name="description" content="Compare evolving task briefs and surface scope drift before work begins." />
+    <meta property="og:title" content="ScopeSketch — See scope drift before it ships" />
+    <meta property="og:description" content="A private, local-first requirements comparison tool." />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>ScopeSketch — Scope drift lens</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="ScopeSketch home">
+        <span class="brand-mark" aria-hidden="true">S/</span>
+        <span>ScopeSketch</span>
+      </a>
+      <p class="privacy-note"><span></span> Local-only analysis</p>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Requirement change detector</p>
+        <h1 id="page-title">See scope drift<br /><em>before it ships.</em></h1>
+        <p class="lede">Compare a baseline brief with its latest revision. ScopeSketch surfaces what grew, vanished, or quietly got weaker—without sending your text anywhere.</p>
+      </section>
+
+      <section class="workspace" aria-label="Brief comparison workspace">
+        <div class="workspace-head">
+          <div>
+            <p class="step-label">01 / Input</p>
+            <h2>Two briefs, one honest diff.</h2>
+          </div>
+          <button class="text-button" id="load-example" type="button">Load example</button>
+        </div>
+
+        <div class="editor-grid">
+          <label class="editor-card">
+            <span class="editor-label"><span>Baseline</span><small id="baseline-count">0 lines</small></span>
+            <textarea id="baseline" placeholder="Paste the agreed brief…" spellcheck="true"></textarea>
+          </label>
+          <label class="editor-card revised">
+            <span class="editor-label"><span>Revised</span><small id="revised-count">0 lines</small></span>
+            <textarea id="revised" placeholder="Paste the new version…" spellcheck="true"></textarea>
+          </label>
+        </div>
+
+        <div class="action-row">
+          <p>One requirement per line works best.</p>
+          <button class="primary-button" id="compare" type="button">Compare scope <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="results" id="results" aria-live="polite" hidden>
+        <div class="workspace-head">
+          <div>
+            <p class="step-label">02 / Review</p>
+            <h2>Change map</h2>
+          </div>
+        </div>
+        <div id="summary"></div>
+        <div id="change-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>ScopeSketch / 2026</span>
+      <span>Runs entirely in your browser.</span>
+    </footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
